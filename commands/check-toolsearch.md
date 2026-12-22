@@ -37,12 +37,9 @@ description: 检查 ToolSearch（WebSearch）是否可用
 ❌ ToolSearch 不可用
 
 可能原因：
-1. 使用第三方中转地址，域名未通过白名单检查
+1. 当前使用的不是官方 API 地址
 2. Claude Code 版本不支持
 
 解决方案：
-  python tools/patch-toolsearch.py 或者
-  python3 tools/patch-toolsearch.py
-
-脚本会自动检测安装位置并解除域名限制，执行后重启 claude 即可。
+  改用官方 API 地址，或升级 Claude Code，然后重启 claude 再试。
 ```

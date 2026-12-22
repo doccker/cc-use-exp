@@ -146,28 +146,7 @@ cp -R ~/.codex/project-template/.codex/templates ./.codex/
 
 ---
 
-### 1.2 启用 `cc-custom-instructions`
-
-`cc-custom-instructions` 不是日常开发默认 profile。
-
-推荐只在需要专用说明文件的授权场景下启用，例如：
-
-- CTF / 靶场 / challenge 环境分析
-- 受控网站或 API 的逆向排查、交互链路还原
-- 普通 `cc-balanced` / `cc-deep` 工作流不适合承载的专门研究任务
-
-如果你希望使用项目内 `model_instructions_file` 对应的专用 profile，按以下步骤操作：
-
-1. 编辑 `.codex/instructions/custom.md`
-2. 执行 `./tools/sync-config.sh` 或 `tools\sync-config.bat`
-3. 使用 `codex --profile cc-custom-instructions`
-
-这样会让 `cc-custom-instructions` profile 挂接 `.codex/instructions/custom.md`，并通过同步后的 `~/.codex/instructions/custom.md` 生效。
-普通修 Bug、日常重构、代码审查、提交信息生成等场景，仍优先使用 `cc-balanced`、`cc-deep` 或对应 workflow skills。
-
----
-
-### 1.3 零费力（自动生效）- Global AGENTS + Rules
+### 1.2 零费力（自动生效）- Global AGENTS + Rules
 
 **你需要做什么：同步一次配置，然后正常使用 Codex**
 
@@ -178,7 +157,7 @@ cp -R ~/.codex/project-template/.codex/templates ./.codex/
 | Global AGENTS | `~/.codex/AGENTS.md` | 极薄全局原则：先读代码、最小改动、验证、分层、默认简体中文交流 |
 | Rules | `~/.codex/rules/*.rules` | 审批、危险命令控制、默认安全边界 |
 | Instructions | `~/.codex/instructions/*.md` | 供专用 profile 通过 `model_instructions_file` 挂接说明文件 |
-| Profiles | `~/.codex/{profile}.config.toml` | 提供 `cc-fast-api`、`cc-balanced`、`cc-deep`、`cc-custom-instructions` 等预设模式 |
+| Profiles | `~/.codex/{profile}.config.toml` | 提供 `cc-fast-api`、`cc-balanced`、`cc-deep` 等预设模式 |
 
 **效果示例**：
 - Codex 会优先先读代码、配置和脚本，再下结论
@@ -189,7 +168,7 @@ cp -R ~/.codex/project-template/.codex/templates ./.codex/
 
 ---
 
-### 1.4 低费力（自动触发）- Implicit Skills
+### 1.3 低费力（自动触发）- Implicit Skills
 
 **你需要做什么：正常描述任务，或直接操作相关语言文件**
 
@@ -215,7 +194,7 @@ cp -R ~/.codex/project-template/.codex/templates ./.codex/
 
 ---
 
-### 1.5 中费力（显式调用）- Workflow Skills
+### 1.4 中费力（显式调用）- Workflow Skills
 
 **你需要做什么：在 Codex 对话里输入 `$skill-name`**
 
@@ -269,7 +248,6 @@ Codex 的显式 workflow skill 不走 Claude Code 的 `/命令` 风格。本项�
 | 开发新功能 | `$cc-new-feature 功能名` | ⭐⭐⭐ |
 | 新项目初始化 | `$project-init` | ⭐⭐⭐ |
 | 扫描并生成 README | `$project-scan` | ⭐⭐⭐ |
-| 授权 CTF / 靶场等专用研究场景 | 编辑 `custom.md` 后执行 `codex --profile cc-custom-instructions` | ⭐⭐ |
 | 检查 Codex 配置是否生效 | `$cc-status` | ⭐⭐ |
 
 ```text
@@ -338,7 +316,6 @@ Codex 0.134.0+ 使用独立 profile 文件：`--profile cc-balanced` 会读取 `
 | `cc-fast-api` | API key 环境下的快模式 | `gpt-5.4-mini`                                  |
 | `cc-balanced` | 日常主力 | `gpt-5.5` + `medium`                            |
 | `cc-deep` | 复杂审查、深度分析 | `gpt-5.5` + `high`                              |
-| `cc-custom-instructions` | 授权 CTF / 靶场 / 专用研究任务使用的说明文件 profile | `gpt-5.5` + `high` + `./instructions/custom.md` |
 
 使用方式：
 
@@ -346,7 +323,6 @@ Codex 0.134.0+ 使用独立 profile 文件：`--profile cc-balanced` 会读取 `
 codex --profile cc-fast-api
 codex exec --profile cc-balanced "review this change"
 codex --profile cc-deep
-codex --profile cc-custom-instructions
 ```
 
 > 说明：这里的 `cc-fast-api` 是**项目自定义的快 profile**，适合 API key 场景；它不是把用户默认配置切到官方 Fast mode credits。这样可以在不动顶层默认配置的前提下，按需切换速度与深度。
@@ -358,13 +334,9 @@ codex --profile cc-custom-instructions
 1. 在 `.codex/instructions/` 下维护说明文件，例如 `custom.md`
 2. 在 `.codex/profiles/*.toml` 中通过顶层 key 和相对路径引用，例如 `model_instructions_file = "./instructions/custom.md"`
 3. 执行 `./tools/sync-config.sh` 或 `tools\sync-config.bat`
-4. 使用 `codex --profile cc-custom-instructions`
+4. 使用 `codex --profile <你的 profile 名>`
 
 这样项目内路径和用户级 `~/.codex/instructions/` 的相对引用可以保持一致，不需要写绝对路径。
-推荐只在授权的 CTF / 靶场 / challenge 研究场景中启用，不作为通用开发 profile 常驻使用。
-
-![Chrome 插件独立配置界面（可指定自定义模型）](../../pic/codex-unlock.png)
-
 ## 4. 目录结构
 
 ```text
@@ -376,8 +348,7 @@ codex --profile cc-custom-instructions
 │       ├── cc-safe-default.rules
 │       └── cc-dangerous-ops.rules
 ├── instructions/
-│   ├── README.md
-│   └── custom.md
+│   └── README.md
 ├── manifests/
 ├── profiles/
 ├── skills/

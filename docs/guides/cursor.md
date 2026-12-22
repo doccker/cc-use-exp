@@ -1,8 +1,7 @@
 ├── profiles/
 │   ├── cc-fast-api.toml
 │   ├── cc-balanced.toml
-│   ├── cc-deep.toml
-│   └── cc-custom-instructions.toml
+│   └── cc-deep.toml
 ├── skills/
 │   ├── cc-core-defensive/
 │   ├── cc-bash-style/

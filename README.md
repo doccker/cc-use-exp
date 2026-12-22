@@ -1,49 +1,75 @@
 <div align="center">
 
-# AI 编码助手配置体系
+# cc-use-exp
 
-<!-- 封面图 -->
+One set of rules, skills and workflows for six AI coding tools
+
+[![version](https://img.shields.io/badge/version-1.0.41-blue.svg)](https://github.com/doccker/cc-use-exp)
+[![license](https://img.shields.io/badge/license-PolyForm%20NC-green.svg)](./LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/doccker/cc-use-exp)](https://github.com/doccker/cc-use-exp/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/doccker/cc-use-exp)](https://github.com/doccker/cc-use-exp/network)
+
+[中文说明](#中文说明)
+
+</div>
+
+> [!NOTE]
+> This repository is no longer updated. The files stay available under the licence below, but they may lag behind newer versions of the tools.
+>
+> 本仓库已停止更新，现有内容可以继续使用，但可能跟不上各工具的新版本。
+
+## What it is
+
+Shared configuration for Claude Code, Codex, Cursor, Gemini CLI, Antigravity CLI and GitHub Copilot. You keep the tool you already use, and each one gets the same working habits, so you don't have to repeat your stack and conventions in every session.
+
+| Layer | Loads | What is in it |
+|---|---|---|
+| Rules | Every session | Don't edit tests to make them pass. Don't refactor what nobody asked for. Ask before destructive commands. |
+| Skills | When the task matches | Go, Java, Python, Rust and front-end conventions, plus checklists for payment callbacks, time zones, tenant isolation, N+1 queries and large exports. |
+| Commands | When you type them | `/fix`, `/review`, `/design`, `/new-feature`, `/commit-msg`. In Codex they start with `$`, for example `$cc-fix`. |
+
+## Before you install
+
+- **The content is in Chinese, and the rules tell the agent to reply in Chinese.** For English replies, remove the `chinese-language` rule and the language lines in `CLAUDE.md`, `GEMINI.md` or `AGENTS.md`.
+- **Some templates sign documents and code as `wwj`.** Replace it with your own name.
+- **For Claude Code and Gemini CLI, the sync script replaces your own setup without a backup.** That covers the `rules`, `skills` and `commands` folders, `CLAUDE.md`, `GEMINI.md` and Gemini's `settings.json`. Copy anything you want to keep first.
+
+## Install
+
+As a Claude Code plugin. This adds 14 of the skills and the commands, and leaves your own rules and skills alone:
+
+```bash
+/plugin marketplace add doccker/cc-use-exp
+/plugin install cc-use-exp@cc-use-exp
+```
+
+Everything, for all six tools:
+
+```bash
+git clone https://github.com/doccker/cc-use-exp.git
+cd cc-use-exp
+./tools/sync-config.sh
+```
+
+To sync only some of them, list their names: `CC_USE_EXP_SYNC_TARGETS=codex,cursor ./tools/sync-config.sh`. On Windows, run `tools\sync-config.bat`. Guides for each tool, in Chinese, are in [docs/guides](./docs/guides).
+
+## Licence
+
+Source-available under [PolyForm Noncommercial 1.0.0](./LICENSE). Free for personal, research and non-profit use. Commercial use needs a separate licence: doccker@pm.me
+
+---
+
+# 中文说明
+
+<div align="center">
+
 <img src="pic/cover.svg" alt="AI 编码助手配置体系" width="100%" style="max-width: 800px" />
+
+</div>
 
 > 保留你熟悉的 CLI/IDE，让 Claude Code、Gemini CLI、Codex、Cursor、GitHub Copilot 开箱即用
 >
 > 按费力度从低到高，用最少操作获得最大帮助
-
-[![version](https://img.shields.io/badge/version-1.0.40-blue.svg)](https://github.com/doccker/cc-use-exp)
-[![license](https://img.shields.io/badge/license-PolyForm%20NC-green.svg)](./LICENSE)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-Config-orange.svg)](https://docs.anthropic.com/claude-code)
-[![Antigravity CLI](https://img.shields.io/badge/Antigravity_CLI-Config-red.svg)](https://antigravity.google)
-[![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-Config-purple.svg)](https://github.com/google-gemini/gemini-cli)
-[![Codex](https://img.shields.io/badge/Codex-Config-black.svg)](https://developers.openai.com/codex/)
-[![Cursor](https://img.shields.io/badge/Cursor-Config-blue.svg)](https://www.cursor.com/)
-[![GitHub stars](https://img.shields.io/github/stars/doccker/cc-use-exp)](https://github.com/doccker/cc-use-exp/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/doccker/cc-use-exp)](https://github.com/doccker/cc-use-exp/network)
-[![GitHub watchers](https://img.shields.io/github/watchers/doccker/cc-use-exp)](https://github.com/doccker/cc-use-exp/watchers)
-
-</div>
-
----
-
-> [!IMPORTANT]
->
-> ## 📢 本仓库已停止更新 / This Repository Is No Longer Maintained
->
-> **中文**：因开源版权屡遭侵权，本仓库停止更新，现有内容保持可用。全部新能力已迁移至新项目 **[dev-agent-kit/recipes](https://github.com/dev-agent-kit/recipes)** 持续维护，新内容只在新项目更新。
->
-> 新项目相比本仓库已额外提供（并持续完善）：
->
-> - **pi 编辑器完整支持**（第 7 个平台）：增强配置、危险命令拦截、配额状态栏
-> - **AI 工具统一 CLI 状态栏**：模型 + 配额实时显示，多工具共享数据契约
-> - **新增 skills 七平台同步**：诊断纪律、落盘验证、前端布局陷阱等
-> - **native binary 探测与补丁自动派发**：工具链升级不再手动返工
->
-> 加入方式：付费小群（一次性 **¥699**，终身更新 + 专属技术群；设置门槛是为了保障付费成员的维护质量）。微信 `shi10xiu` 或扫描文末二维码，备注“进小群”。
->
-> **English**: Due to repeated license violations, this repository is no longer maintained (existing content remains available). All new development has moved to **[dev-agent-kit/recipes](https://github.com/dev-agent-kit/recipes)** — new features ship there only, including full **pi editor support** (7th platform), a unified CLI status bar (model + quota), new skills synced across 7 platforms, and automated native-binary patch dispatch.
->
-> Access: paid membership (one-time **¥699 ≈ $99**, lifetime updates + private tech group). International users: email **doccker@pm.me**.
-
----
 
 > 不是提示词集合，而是一套可维护的 AI 协作配置系统。
 
@@ -220,9 +246,9 @@ tools\sync-config.bat
 
 各工具的部署特性：
 
-- **Claude Code**：同步到 `~/.claude/`，并保留历史对话记录和个人配置
+- **Claude Code**：同步到 `~/.claude/`，保留历史对话记录；你自己放在 `rules/`、`skills/`、`commands/`、`templates/`、`tasks/`、`tools/` 和 `CLAUDE.md` 里的内容会被直接替换，没有备份，请先自行备份
 - **Antigravity CLI**：将项目级的 `.antigravity/` 模板同步到全局的 `~/.gemini/config/`，以供所有项目复用。注意：项目本身的配置源已隔离到独立目录避免冲突。
-- **Gemini CLI**：同步到 `~/.gemini/`，并保留认证信息（如 `oauth_creds.json`）和运行时数据
+- **Gemini CLI**：同步到 `~/.gemini/`，保留认证信息（如 `oauth_creds.json`）和运行时数据；`commands/`、`skills/`、`rules/`、`policies/`、`GEMINI.md` 和 `settings.json` 会被直接替换，请先自行备份
 - **Codex**：对 `~/.codex/AGENTS.md` 使用受管区块合并；增量管理 `~/.codex/rules/`、`~/.codex/instructions/`、`~/.codex/{profile}.config.toml` 与 `~/.agents/skills/` 下当前项目同步出去的受管内容；不改用户已有默认模型、provider 或 `base_url`
 - **Cursor**：项目内 `.cursor/rules/` 仍是主路径；脚本会把 skills、templates 和命令式技能兼容层同步到用户级目录，并将 `.cursor/rules/*.mdc` 兼容性同步到 `~/.cursor/rules/`；保留 `~/.cursor` 下的 settings、extensions、cache 等运行态文件
 
@@ -403,23 +429,7 @@ tools\sync-config.bat
 
 **中频命令**：`/optimize`、`/new-feature`、`/design`、`/requirement`
 
-**低频命令**：`/skill-install`、`/skill-update`、`/skill-uninstall`、`/project-init`、`/patch`、`/status`
-
----
-
-## 补丁工具
-
-`/cache-patch` 验证效果：
-
-![cache-check](./pic/cache-check.png)
-
-注：`/patch` 只是让 CC 绕过 Chrome 订阅检查。如需要自定义渠道的插件，可以扫码联系作者免费获取插件地址，仅供学习使用。
-
-![Chrome 插件独立配置界面（可指定自定义模型）](./pic/cc-chrome-plugin-1.png)
-
-Claude Code 联动 Chrome 扩展效果图：
-
-![Claude Code 联动 Chrome 扩展效果图](./pic/cc-chrome-plugin-2.png)
+**低频命令**：`/skill-install`、`/skill-update`、`/skill-uninstall`、`/project-init`、`/status`
 
 ---
 
@@ -528,7 +538,7 @@ bash <(curl -sL https://raw.githubusercontent.com/doccker/cc-use-exp/main/tools/
 
 - **Global AGENTS**：极薄全局原则（先读代码、最小改动、验证、分层）
 - **Rules**：审批与危险命令控制
-- **Profiles**：`cc-fast-api`、`cc-balanced`、`cc-deep`、`cc-custom-instructions`
+- **Profiles**：`cc-fast-api`、`cc-balanced`、`cc-deep`
 
 ### 低费力（自动触发）- Skills
 
@@ -561,9 +571,6 @@ bash <(curl -sL https://raw.githubusercontent.com/doccker/cc-use-exp/main/tools/
 - `$project-scan` 用于扫描当前项目，生成或刷新项目级 `AGENTS.md` / `README.md`
 - `$cc-new-feature` 用于完整功能开发与任务推进
 - `$cc-task-state` 用于沉淀“还没开始 / 被打断 / 待恢复”的任务状态，避免进展只留在对话里
-
-使用 `codex --profile cc-custom-instructions`
-![Chrome 插件独立配置界面（可指定自定义模型）](./pic/codex-unlock.png)
 
 ### 大陆网络下 `gpt` 频繁 `reconnecting`
 
@@ -707,16 +714,7 @@ bash <(curl -sL https://raw.githubusercontent.com/doccker/cc-use-exp/main/tools/
 | ❌ 企业内部生产使用 | 需商业授权 |
 | ❌ 面向客户交付、SaaS 托管 | 需商业授权 |
 
-商业授权咨询：`作者` | 详见 [LICENSE](./LICENSE)
-
-### 联系作者 / Contact
-
-本仓库已停更，新内容只在 **[dev-agent-kit/recipes](https://github.com/dev-agent-kit/recipes)** 更新。
-
-- 加入付费小群（¥699 一次性，终身更新 + 专属技术群）：微信 `shi10xiu` 或扫描下方二维码，备注“进小群”
-- International users / 英文用户：email **doccker@pm.me**
-
-<img src="pic/wx-hao.png" alt="微信 wechat" width="200" />
+商业授权咨询：doccker@pm.me | 详见 [LICENSE](./LICENSE)
 
 ---
 

@@ -90,9 +90,9 @@
   <text x="678" y="300" class="cx-mute">安全 · 交互 · 分层</text>
   <text x="678" y="316" class="cx-mute">~/.codex/AGENTS.md 内合并</text>
 
-  <text x="678" y="346" class="cx-emph">Profiles（4 个）</text>
+  <text x="678" y="346" class="cx-emph">Profiles（3 个）</text>
   <text x="678" y="364" class="cx-mute">cc-fast-api · cc-balanced</text>
-  <text x="678" y="380" class="cx-mute">cc-deep · cc-custom-instructions</text>
+  <text x="678" y="380" class="cx-mute">cc-deep</text>
   <text x="678" y="396" class="cx-mute">写入 ~/.codex/config.toml 受管区块</text>
 
   <text x="678" y="426" class="cx-emph">Skills（27 个，~/.agents/skills/）</text>
@@ -101,7 +101,7 @@
   <text x="678" y="476" class="cx-mute">cc-go-dev · cc-java-dev · cc-python-dev</text>
 
   <text x="678" y="506" class="cx-emph">Instructions（~/.codex/instructions/）</text>
-  <text x="678" y="524" class="cx-mute">custom.md（cc-custom-instructions）</text>
+  <text x="678" y="524" class="cx-mute">自行添加的说明文件</text>
 
   <text x="678" y="554" class="cx-emph">部署特性</text>
   <text x="678" y="572" class="cx-mute">增量管理，不动 auth/history</text>

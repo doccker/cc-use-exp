@@ -91,21 +91,7 @@
 | `/style-extract` | 从代码或设计图提取样式变量 | `/style-extract` |
 | `/ruanzhu` | 生成软著源代码 DOCX 文件 | `/ruanzhu "系统名称" 60` |
 | `/check-toolsearch` | 检查 ToolSearch/WebSearch 是否可用 | `/check-toolsearch` |
-| `/cache-patch` | 1h 缓存补丁 | `/cache-patch` 或 `/cache-patch status` |
-| `/patch` | Claude Code 综合补丁（一键全部） | `/patch` 或 `/patch status` |
 | `/status` | 显示当前配置状态（Rules/Skills/LSP） | `/status` |
-
-
-`/cache-patch`验证效果:
-![cache-check](../../pic/cache-check.png)
-
-
-注：`/patch` 只是让 CC 绕过 Chrome 订阅检查。如需要自定义渠道的插件，可以扫码联系作者免费获取插件地址，仅供学习使用。
-
-![Chrome 插件独立配置界面（可指定自定义模型）](../../pic/cc-chrome-plugin-1.png)
-
-Claude Code 联动 Chrome 扩展效果图：
-![Claude Code 联动 Chrome 扩展效果图](../../pic/cc-chrome-plugin-2.png)
 
 ### 1.4 Claude Code 推荐插件（声明式安装）
 
@@ -174,65 +160,21 @@ claude plugin install frontend-design@claude-plugins-official
 
 ---
 
-## 3. 综合补丁工具
+## 3. 最佳实践
 
-### 补丁项一览
-
-| 补丁 | 说明 | 管理工具 |
-|------|------|---------|
-| Chrome 订阅绕过 | `/chrome` 命令不再要求 claude.ai 订阅 | `patch-claude.py` |
-| Context Warning 禁用 | 禁用上下文接近上限时的警告（不影响 auto-compact） | `patch-claude.py` |
-| Auth conflict 抑制 | 抑制 Chrome 补丁导致的误触发 OBK 警告 | `patch-claude.py` |
-| Read/Search 折叠禁用 | 禁止 Read/Search 工具结果折叠 | `patch-claude.py` |
-| ToolSearch 域名解除 | 允许 ToolSearch 访问任意域名（第三方中转用户） | `patch-toolsearch.py` |
-| 1h Prompt Cache | 启用 1 小时 prompt 缓存 | `claude-1h-cache-patch.js` |
-
-### 支持的安装方式
-
-bun 官方二进制 / npm / pnpm / Homebrew / VS Code / Cursor
-
-### 使用方法
-
-**1. 一键全部补丁（推荐）**
-
-```bash
-/patch
-```
-
-**2. 查看全部补丁状态**
-
-```bash
-/patch status
-```
-
-**3. 单独管理某项补丁**
-
-```bash
-/patch toolsearch    # ToolSearch 域名解除
-/patch cache         # 1h Prompt Cache
-/patch tui           # 交互式 TUI（Chrome/Context/Auth/Collapse）
-/patch restore       # 还原 patch-claude.py 管理的补丁
-```
-
-> **注意**：Claude Code 更新后补丁会被覆盖，需重新执行 `/patch`。
-
----
-
-## 4. 最佳实践
-
-### 4.1 让自动化为你工作
+### 3.1 让自动化为你工作
 
 - **不要干预 Rules**：它们在后台保护你，比如防止 Claude 修改测试
 - **不要手动加载 Skills**：操作相关文件时自动生效
 - **相信防御机制**：复杂任务会自动要求确认计划后再执行
 
-### 4.2 避免的做法
+### 3.2 避免的做法
 
 - ❌ 不要绕过 Rules 的保护机制
 - ❌ 不要在简单任务上使用复杂命令
 - ❌ 不要忽略文档同步提醒
 
-### 4.3 上下文管理（省 token）
+### 3.3 上下文管理（省 token）
 
 - 一个 session 一个任务，避免"顺便再帮我..."加速上下文膨胀
 - 旁路问题用 `/btw`，问答不写入对话历史，不消耗上下文
@@ -241,7 +183,7 @@ bun 官方二进制 / npm / pnpm / Homebrew / VS Code / Cursor
 
 ---
 
-## 5. 常见问题
+## 4. 常见问题
 
 ### Q: 为什么 Claude 总是先说明计划再执行？
 
@@ -278,7 +220,7 @@ Claude 会：
 
 ---
 
-## 6. 目录结构
+## 5. 目录结构
 
 ```
 .claude/
@@ -315,7 +257,6 @@ Claude 会：
     └── ruanzhu/                  # 软著生成脚本
 
 tools/                            # 工具脚本（不同步到 ~/.claude/）
-├── patch-toolsearch.py           # ToolSearch 域名限制解除补丁
 ├── sync-config.sh                # 配置同步脚本（macOS/Linux）
 └── sync-config.bat               # 配置同步脚本（Windows）
 ```
@@ -351,7 +292,7 @@ tools/                            # 工具脚本（不同步到 ~/.claude/）
 
 ---
 
-## 7. 开发指南
+## 6. 开发指南
 
 ### LSP 服务器配置（v2.0.67+ 支持）
 
